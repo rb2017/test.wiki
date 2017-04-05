@@ -48,6 +48,27 @@
 >* 그림상 결제 요청과 응답시의 Parameter는 필수 인자만 표시함
 >* SDK로 부터 정상 응답을 받은 경우 일부값(3번 항목, 최소 권고사항)을 아래와 같이 App의 Server로 전송하여 처리필요 
 
+|Parameter|Type|필수|설명| 
+|:-----:|:-----:|:-----:|-----|
+|appId |string|O|- 개발자센터에서 생성&발행되는 app의 id값<br />- 10자리 고정값 (‘OA’로 시작)<br />ex) OA00001234|
+
+```
+{
+   "api_version" : "(api version)", 
+   "identifier" : "(request id)", 
+   "method" : "purchase", 
+   "result" : {
+"code" : "(result code)",
+"message" : "(result message)",
+"txid" : "(id)",
+"receipt" : "(encode receipt using Base64)", 
+"count" : "(count of product)",
+"product" : [ { "(product information)" } ]
+   }
+}
+```
+
+
 
 
 
