@@ -48,6 +48,7 @@
 >* 그림상 결제 요청과 응답시의 Parameter는 필수 인자만 표시함
 >* SDK로 부터 정상 응답을 받은 경우 일부값(3번 항목, 최소 권고사항)을 아래와 같이 App의 Server로 전송하여 처리필요 
 
+![](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic1-201704.jpg)
 
 [그림1]SDK 결제 요청 처리
 
@@ -99,6 +100,7 @@
 >* [그림1]의 흐름과 비교하여 개발사의 App에서 구매요청 발생시 SDK의 결제 API의 호출이 아닌 개발사의 서버(YourServer)에 사용자의 결제 요청 내용을 전송
 >* 개발사의 서버에서는 User가 요청한 상품의 구매가능 여부, User 계정 상태 등을 확인하여 개발사 자체적인 구매 Transaction을 생성
 
+![](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic2-201704.jpg)
 
 [그림2]실질적 결제 요청 흐름
 
@@ -123,6 +125,7 @@
 >* 결제 진행중 사용자 단말의 비정상적 종료로 결제 결과(response)를 받지 못한 경우 사용자 단말의 App에 아이템 미지급(비활성화) 상태가 발생 가능
 >* 앱 종료후 재시작 시점에 (SDK에서 제공하는) IapPlugin.sendCommandPurchaseHistory API를 호출하여 상품ID별 구매이력 취득후, 개발사의 Billing 서버의 구매 이력과 비교하여 미지급 상품에 대한 지급 보정 가능
 
+![](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic3-201704.jpg)
 
 [그림3] 단말(SDK)를 통한 결제 이력 조회
 
@@ -199,6 +202,7 @@
 >* 3~4)전자영수증 검증결과가 이상이 없을 경우(status=0), 아이템 지급 처리
 
 
+![](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic3a-201704.jpg)
 
 [그림3] 전자영수증 검증 흐름
 
@@ -251,6 +255,7 @@
 >* 권장하는 결제상의 호출 시점은 결제 완료 직후로 전자영수증 검증과 동일(그림3 참고)
 >* 단말상의 결제 결과를 전달 받지 못하여 최종 결제의 상태를 개발사의 앱이나 서버에서 알 수 없는 경우 아래와 같이 batch 를 통한 상태 조회 및 동기화가 가능
 
+![](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic4-201704.jpg)
 
 [그림4] TID 구매이력 조회
 
@@ -269,6 +274,7 @@
 * 단말결제 진행 과정상(3-4)에서의 문제로 결제 결과를 전달 받지 못한 경우, TID구매이력 조회를 통하여 결제 상태의 복원이 가능
 >* TID 구매이력 조회는 batch 나 개발사 CS 시스템을 통한 조작으로 결제 이력의 복원이 이루어지도록 구현을 고려해 볼 수 있음
 
+![](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic5-201704.jpg)
 
 [그림5] 권장 결제 흐름
 
