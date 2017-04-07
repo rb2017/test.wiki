@@ -202,9 +202,9 @@
 >* 2~3)앱서버는 원스토어의 전자영수증 검증 API를 통하여, 달말로 부터 전달받은 전자영수증 데이터의 이상여부를 검증
 >* 3~4)전자영수증 검증결과가 이상이 없을 경우(status=0), 아이템 지급 처리
 
-![그림3.전자영수증 검증 흐름](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic3a-201704.jpg)
+![그림4.전자영수증 검증 흐름](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic3a-201704.jpg)
 
-[그림3] 전자영수증 검증 흐름
+[그림4] 전자영수증 검증 흐름
 
 
 * 주요 요청 Parameter 분석
@@ -253,12 +253,12 @@
 * 참고 링크 : [TID 구매이력 조회 API](https://github.com/ONE-store/inapp-sdk/wiki/IAP-Reference-Server-API#tid-%EA%B5%AC%EB%A7%A4%EC%9D%B4%EB%A0%A5-%EC%A1%B0%ED%9A%8C-api)
 
 * 권장 Flow
->* 권장하는 결제상의 호출 시점은 결제 완료 직후로 전자영수증 검증과 동일(그림3 참고)
+>* 권장하는 결제상의 호출 시점은 결제 완료 직후로 전자영수증 검증과 동일(그림4 참고)
 >* 단말상의 결제 결과를 전달 받지 못하여 최종 결제의 상태를 개발사의 앱이나 서버에서 알 수 없는 경우 아래와 같이 batch 를 통한 상태 조회 및 동기화가 가능
 
-![그림4.TID 구매이력 조회](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic4-201704.jpg)
+![그림5.TID 구매이력 조회](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic4-201704.jpg)
 
-[그림4] TID 구매이력 조회
+[그림5] TID 구매이력 조회
 
 >* 사용자의 단말 혹은 앱이 비정상적으로 종료되고 일정시간 경과후 재기동 되는 시점에 결제 상품의 정보를 앱서버로 부터 전달받아 구매건의 복원이 가능 
 
@@ -273,9 +273,9 @@
 * 단말결제 진행 과정상(3-4)에서의 문제로 결제 결과를 전달 받지 못한 경우, TID구매이력 조회를 통하여 결제 상태의 복원이 가능
 >* TID 구매이력 조회는 batch 나 개발사 CS 시스템을 통한 조작으로 결제 이력의 복원이 이루어지도록 구현을 고려해 볼 수 있음
 
-![그림5.권장 결제 흐름](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic5-201704.jpg)
+![그림6.권장 결제 흐름](http://tstore.rbipt.com/one_store_v1_web/img/git_img/pic5-201704.jpg)
 
-[그림5] 권장 결제 흐름
+[그림6] 권장 결제 흐름
 
 
 * 결제 진행상 오류로 결제를 한 사용자가 아이템을 지급 받지 못한 경우에 대한 대응으로 위의 TID 구매이력 조회뿐만 아니라 SDK에서 제공하는 구매이력 조회 API (IapPlugin.request_purchase_history)를 활용하여 아이템 미지급건의 복원 로직도 고려해 볼 수 있음
